@@ -1,87 +1,24 @@
-# Welcome to React Router!
+# AI Resume Analyzer
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Compare a PDF résumé with a job description. The app presents an ATS score, category feedback and a summary. Treat the score as a review aid. Employers use their own criteria.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Try a review
 
-## Features
+1. Sign in with Puter and open the [upload page](./app/routes/upload.tsx).
+2. Use a fictional PDF résumé and a sample job description. Add the role and company.
+3. Compare the feedback with the PDF before changing the wording.
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+## Data handling
 
-## Getting Started
+The app uses [Puter](./app/lib/puter.ts) for files, saved review data and AI features. Use sample documents when demonstrating the app. The [wipe page](./app/routes/wipe.tsx) deletes the listed files and clears the app’s key-value store in bulk. Check the list carefully before using it.
 
-### Installation
+## Local development
 
-Install the dependencies:
-
-```bash
-npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+Run `npm run typecheck` and `npm run build` before deployment. Start the built server with `npm start`.
 
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+The [PDF converter](./app/lib/pdf2img.ts) prepares the preview. The [results route](./app/routes/resume.tsx) displays the review alongside the document.
